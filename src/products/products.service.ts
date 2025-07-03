@@ -20,7 +20,7 @@ export class ProductsService {
 
   async create(createProductDto: CreateProductDto) {
     try {
-
+      
       const product = this.productRepository.create(createProductDto); //* Solo crea nuestra instancia del producto con sus propiedades
       await this.productRepository.save( product );
 

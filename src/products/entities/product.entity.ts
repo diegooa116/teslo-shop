@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { BeforeInsert, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 
 
@@ -42,6 +42,16 @@ export class Product {
 
     @Column('text')
     gender: string;
+
+    @BeforeInsert()
+    checkSlugBeforeInsert(){
+        
+        this.slug = (this.slug ?? this.title)
+            .toLowerCase()
+            .replaceAll(' ', '_')
+            .replaceAll("'", '');
+    }
+
 
 
 }
