@@ -1,4 +1,4 @@
-import { BeforeInsert, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 
 
@@ -47,6 +47,14 @@ export class Product {
     checkSlugBeforeInsert(){
         
         this.slug = (this.slug ?? this.title)
+            .toLowerCase()
+            .replaceAll(' ', '_')
+            .replaceAll("'", '');
+    }
+
+    @BeforeUpdate()
+    checkSlugBeforeUpdate(){
+       this.slug = this.slug
             .toLowerCase()
             .replaceAll(' ', '_')
             .replaceAll("'", '');
