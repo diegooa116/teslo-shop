@@ -1,4 +1,5 @@
-import { BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { ProductImage } from './';
+import { BeforeInsert, BeforeUpdate, Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 
 
@@ -48,6 +49,13 @@ export class Product {
         default:[],
     })
     tags: string[];
+
+    @OneToMany(
+        () => ProductImage,
+        ( productImage ) => productImage.product,
+        { cascade: true } //! Tener cuidado, puede afectar la integridad referencial (Solo aprendizaje)
+    )
+    images?: ProductImage
 
     @BeforeInsert()
     checkSlugBeforeInsert(){
