@@ -53,7 +53,7 @@ export class Product {
     @OneToMany(
         () => ProductImage,
         ( productImage ) => productImage.product,
-        { cascade: true } //! Tener cuidado, puede afectar la integridad referencial (Solo aprendizaje)
+        { cascade: true, eager: true } //! Tener cuidado, puede afectar la integridad referencial (Solo aprendizaje)
     )
     images?: ProductImage[]
 
