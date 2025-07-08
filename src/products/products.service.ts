@@ -7,7 +7,8 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { PaginationDto } from '../common/dtos/pagination.dto';
 
-import { Product } from './entities/product.entity';
+
+import { Product,ProductImage } from './entities';
 @Injectable()
 export class ProductsService {
 
@@ -18,15 +19,23 @@ export class ProductsService {
     @InjectRepository(Product)
     private readonly productRepository: Repository<Product>,
 
+    @InjectRepository(ProductImage)
+    private readonly productImageRepository: Repository<ProductImage>,
+
   ) { }
 
   async create(createProductDto: CreateProductDto) {
     try {
+      const { images = [], ...productDetails } = createProductDto;
 
-      const product = this.productRepository.create(createProductDto); //* Solo crea nuestra instancia del producto con sus propiedades
+      const product = this.productRepository.create({ //* Solo crea nuestra instancia del producto con sus propiedades
+        ...productDetails,
+        images: images.map(image => this.productImageRepository.create({ url: image })), //* TypeORM infiere el producto que se creó automáticamente
+      }); 
+
       await this.productRepository.save(product);
 
-      return product;
+      return {...product, images};
 
     } catch (error) {
       this.handleDbExceptions(error);
@@ -72,6 +81,7 @@ export class ProductsService {
     const product = await this.productRepository.preload({
       id: id,
       ...updateProductDto,
+      images:[],
     });
 
     if (!product) throw new NotFoundException(`Product with id: ${id} not found`);

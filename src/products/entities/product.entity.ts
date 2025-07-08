@@ -55,7 +55,7 @@ export class Product {
         ( productImage ) => productImage.product,
         { cascade: true } //! Tener cuidado, puede afectar la integridad referencial (Solo aprendizaje)
     )
-    images?: ProductImage
+    images?: ProductImage[]
 
     @BeforeInsert()
     checkSlugBeforeInsert(){
