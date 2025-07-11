@@ -13,5 +13,9 @@ import { Product,ProductImage } from './entities';
   imports:[ 
     TypeOrmModule.forFeature([Product,ProductImage])
   ],
+  exports:[ 
+    ProductsService,
+    TypeOrmModule //* Para usar en otros módulos los repositorios (Product y ProductImage) solo si se requiere trabajar con ellos en otra parte.
+  ]
 })
 export class ProductsModule {}

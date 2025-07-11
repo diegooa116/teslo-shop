@@ -153,7 +153,7 @@ export class ProductsService {
     throw new InternalServerErrorException('Unexpected error, check server logs');
   }
 
-  async deleteAllProduct(){
+  async deleteAllProducts(){
     const query = this.productRepository.createQueryBuilder('product');
 
     try {
