@@ -1,4 +1,5 @@
-import { BadRequestException, Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Response } from 'express';
+import { BadRequestException, Controller, Get, Param, Post, Res, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { FilesService } from './files.service';
@@ -9,6 +10,16 @@ import { fileFilter, fileNamer } from './helpers';
 @Controller('files')
 export class FilesController {
   constructor(private readonly filesService: FilesService) { }
+
+  @Get('product/:imageName')
+  findProductImage(
+    @Res() res: Response, //* Tomamos el control para la respuesta de este endpoint, pero nos soltamos ciertos pasos del ciclo de vida de Nest
+    @Param('imageName') imageName: string
+  ){
+    const path = this.filesService.getStaticProductImage( imageName );
+    
+    res.sendFile( path );
+  }
 
   @Post('product')
   @UseInterceptors( FileInterceptor('file', {
@@ -23,8 +34,9 @@ export class FilesController {
     @UploadedFile() file: Express.Multer.File
   ) {
     if( !file ) throw new BadRequestException('Make sure the file is an image');
-    return {
-      fileName: file.originalname
-    };
+
+    const secureUrl = file.filename;
+
+    return { secureUrl };
   }
 }
