@@ -13,8 +13,9 @@
 ```
 docker compose up -d
 ```
-6. Ejecutar SEED para llenar la base de datos
+6. Levantar: ```npm run start:dev```
+
+7. Ejecutar SEED para llenar la base de datos
 ```
 localhost:3000/api/seed
 ```
-7. Levantar: ```npm run start:dev```
