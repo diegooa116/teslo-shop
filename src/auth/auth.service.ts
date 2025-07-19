@@ -1,9 +1,11 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 
+import { Repository } from 'typeorm';
+
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from './entities/user.entity';
-import { Repository } from 'typeorm';
+import { BcryptAdapter } from './adapters/bcrypt.adapter';
 
 
 @Injectable()
@@ -18,11 +20,17 @@ export class AuthService {
   
     try {
 
-      const user = this.userRepository.create( createUserDto );
+      const { password, ...userData } = createUserDto;
+
+      const user = this.userRepository.create({
+        ...userData,
+        password: BcryptAdapter.hash(password)
+      });
 
       await this.userRepository.save( user );
 
       return user;
+      // TODO: Retornar el JWT de acceso
 
     } catch (error) {
       this.handleDBErrors( error );
