@@ -1,8 +1,9 @@
-import { Controller, Post, Body, Get, UseGuards, Req } from '@nestjs/common';
+import { IncomingHttpHeaders } from 'http';
+import { Controller, Post, Body, Get, UseGuards, Req, Headers } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 
 import { AuthService } from './auth.service';
-import { GetUser } from './decorators/get-user.decorator';
+import { GetUser, RawHeaders } from './decorators';
 
 import { CreateUserDto, LoginUserDto } from './dto';
 import { User } from './entities/user.entity';
@@ -27,14 +28,21 @@ export class AuthController {
   @Get('private')
   @UseGuards( AuthGuard() )
   testingPrivateRoute(
-    // @Req() request: Express.Request
-    @GetUser() user : User
+    @Req() request: Express.Request,
+    @GetUser() user : User,
+    @GetUser('email') userEmail: string,
+
+    @RawHeaders() rawHeaders: string[],
+    @Headers() headers: IncomingHttpHeaders,
   ){
-    // console.log(request.user);
+    // console.log(request);
     return {
       ok: true,
       message: 'Hola mundo private',
       user,
+      userEmail,
+      rawHeaders,
+      headers,
     }
   }
 
