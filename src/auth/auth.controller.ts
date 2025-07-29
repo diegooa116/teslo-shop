@@ -1,9 +1,11 @@
 import { IncomingHttpHeaders } from 'http';
-import { Controller, Post, Body, Get, UseGuards, Req, Headers, SetMetadata } from '@nestjs/common';
+import { Controller, Post, Body, Get, UseGuards, Req, Headers } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 
 import { AuthService } from './auth.service';
 import { GetUser, RawHeaders } from './decorators';
+import { RoleProtected } from './decorators/role-protected.decorator';
+import { ValidRoles } from './interfaces';
 
 import { CreateUserDto, LoginUserDto } from './dto';
 import { User } from './entities/user.entity';
@@ -46,12 +48,13 @@ export class AuthController {
       headers,
     }
   }
-
+  
+  // @SetMetadata('roles', ['admin','super-user'])
   @Get('private2')
-  @SetMetadata('roles', ['admin','super-user'])
+  @RoleProtected( ValidRoles.superUser, ValidRoles.admin )
   @UseGuards( AuthGuard(), UserRoleGuard )
   privateRoute2(
-    @GetUser() user : User
+    @GetUser() user : User //Decoradores de propiedades - se crean manual
   ){
     return{
       ok: true,
