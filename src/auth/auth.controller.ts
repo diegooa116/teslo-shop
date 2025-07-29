@@ -3,8 +3,7 @@ import { Controller, Post, Body, Get, UseGuards, Req, Headers } from '@nestjs/co
 import { AuthGuard } from '@nestjs/passport';
 
 import { AuthService } from './auth.service';
-import { GetUser, RawHeaders } from './decorators';
-import { RoleProtected } from './decorators/role-protected.decorator';
+import { Auth, GetUser, RawHeaders, RoleProtected } from './decorators';
 import { ValidRoles } from './interfaces';
 
 import { CreateUserDto, LoginUserDto } from './dto';
@@ -54,6 +53,18 @@ export class AuthController {
   @RoleProtected( ValidRoles.superUser, ValidRoles.admin )
   @UseGuards( AuthGuard(), UserRoleGuard )
   privateRoute2(
+    @GetUser() user : User //Decoradores de propiedades - se crean manual
+  ){
+    return{
+      ok: true,
+      user,
+    }
+  }
+
+
+  @Get('private3')
+  @Auth( ValidRoles.admin )
+  privateRoute3(
     @GetUser() user : User //Decoradores de propiedades - se crean manual
   ){
     return{
