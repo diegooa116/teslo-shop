@@ -5,7 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 
-import { BcryptAdapter } from './adapters/bcrypt.adapter';
+import { BcryptAdapter } from '../common/adapters/bcrypt.adapter';
 import { User } from './entities/user.entity';
 import { CreateUserDto, LoginUserDto } from './dto';
 import { JwtPayload } from './interfaces/jwt-payload.interface';

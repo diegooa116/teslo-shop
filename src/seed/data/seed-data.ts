@@ -1,3 +1,5 @@
+import { BcryptAdapter } from '../../common/adapters/bcrypt.adapter';
+
 interface SeedProduct {
     description: string;
     images: string[];
@@ -34,13 +36,13 @@ export const initialData: SeedData = {
         {
             email: 'test1@google.com',
             fullName: 'Test One',
-            password: 'Abc123',
+            password: BcryptAdapter.hash('Abc123'),
             roles: ['admin']
         },
         {
             email: 'test2@google.com',
             fullName: 'Test Two',
-            password: 'Abc123',
+            password: BcryptAdapter.hash('Abc123'),
             roles: ['user','super-user']
         },
 
