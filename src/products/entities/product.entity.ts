@@ -1,5 +1,6 @@
-import { BeforeInsert, BeforeUpdate, Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { BeforeInsert, BeforeUpdate, Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { ProductImage } from './';
+import { User } from '../../auth/entities/user.entity';
 
 
 
@@ -56,6 +57,13 @@ export class Product {
         { cascade: true, eager: true } //! Tener cuidado, puede afectar la integridad referencial (Solo aprendizaje)
     )
     images?: ProductImage[]
+
+    @ManyToOne(
+        () => User,
+        ( user ) => user.product,
+        { eager: true }
+    )
+    user: User;
 
     @BeforeInsert()
     checkSlugBeforeInsert(){
