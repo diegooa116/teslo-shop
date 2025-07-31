@@ -8,48 +8,78 @@ import { User } from '../../auth/entities/user.entity';
 @Entity({ name: 'products' })
 export class Product {
 
-    @ApiProperty()
+    @ApiProperty({
+        example: '4dab131b-5181-425e-830d-4ac143bf7758',
+        description: 'Product ID',
+        uniqueItems: true,
+    })
     @PrimaryGeneratedColumn('uuid')
     id: string;
     
-    @ApiProperty()
+    @ApiProperty({
+        example: 'T-shirt Teslo',
+        description: 'Product title',
+        uniqueItems: true,
+    })
     @Column('text',{ //! Tener cuidado si el tipo está soportado por el motor de db
         unique: true,
     }) 
     title: string;
 
-    @ApiProperty()
+    @ApiProperty({
+        example: 0,
+        description: 'Product price',
+    })
     @Column('float',{
         default: 0,
     })
     price:number;
 
-    @ApiProperty()
+    @ApiProperty({
+        example: 'Quis reprehenderit id dolore nulla ea proident.',
+        description: 'Product description',
+        default: null,
+    })
     @Column({
         type: 'text',
         nullable: true,
     })
     description: string;
 
-    @ApiProperty()
+    @ApiProperty({
+        example: 't_shirt_teslo',
+        description: 'Product Slug - for SEO',
+        uniqueItems: true,
+    })
     @Column('text',{
         unique: true,
     })
     slug: string;
 
-    @ApiProperty()
+    @ApiProperty({
+        example: 10,
+        description: 'Product stock',
+        default: 0,
+    })
     @Column('int',{
         default: 0,
     })
     stock: number;
 
-    @ApiProperty()
+    @ApiProperty({
+        example: ['M', 'XL', 'XXL'],
+        description: 'Product sizes',
+        isArray: true,
+    })
     @Column('text',{
         array: true,
     })
     sizes: string[];
 
-    @ApiProperty()
+    @ApiProperty({
+        example: 'women',
+        description: 'Product gender',
+    })
     @Column('text')
     gender: string;
 
