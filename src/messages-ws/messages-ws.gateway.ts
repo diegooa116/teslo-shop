@@ -10,6 +10,9 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
   @WebSocketServer() wss: Server;
 
   handleConnection(client: Socket) {
+
+    const token = client.handshake.headers.authentication as string;
+    
     // console.log('Cliente Conectado', client.id);
     this.messagesWsService.registerClient( client );
 
