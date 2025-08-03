@@ -15,23 +15,23 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
   
   @WebSocketServer() wss: Server;
 
-  handleConnection(client: Socket) {
+  async handleConnection(client: Socket) {
 
     const token = client.handshake.headers.authentication as string;
     let payload: JwtPayload;
 
     try {
-      payload = this.jwtService.verify(token); 
+      payload = this.jwtService.verify(token);
+      await this.messagesWsService.registerClient( client, payload.id );
     } catch (error) {
       //! Hay otras formas de manejar las excepciones - revisar documentación
       client.disconnect();
       return;
     }
 
-    // console.log({payload});
     
+    // console.log({payload});
     // console.log('Cliente Conectado', client.id);
-    this.messagesWsService.registerClient( client );
 
     this.wss.emit('clients-updated', this.messagesWsService.getConnectedClients());
   }
@@ -60,7 +60,7 @@ export class MessagesWsGateway implements OnGatewayConnection, OnGatewayDisconne
 
     //! Emitir a todos
     this.wss.emit('message-from-server', {
-      fullName:'Diego Acosta',
+      fullName: this.messagesWsService.getUserFullName(client.id),
       message: payload.message || 'no-message!!',
     });
 
